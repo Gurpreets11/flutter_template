@@ -5,12 +5,17 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/providers/auth_provider.dart';
 import '../features/auth/providers/auth_state.dart';
 import '../features/auth/screens/change_password_screen.dart';
+import '../features/auth/screens/forgot_password_screen.dart';
 import '../features/auth/screens/login_screen.dart';
+import '../features/auth/screens/sign_up_screen.dart';
 import '../features/auth/screens/splash_screen.dart';
 import '../features/home/screens/home_screen.dart';
+import '../features/onboarding/providers/onboarding_provider.dart';
+import '../features/onboarding/screens/onboarding_screen.dart';
 import '../features/profile/screens/profile_screen.dart';
 import '../features/settings/screens/settings_screen.dart';
 import '../shared/app_shell.dart';
+import '../shared/screens/not_found_screen.dart';
 
 /// Notifies [GoRouter] to re-run its `redirect` callback whenever auth
 /// state changes (login/logout/session check completing) — without
@@ -31,20 +36,30 @@ final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/splash',
     refreshListenable: refreshNotifier,
+    errorBuilder: (context, state) => const NotFoundScreen(),
     redirect: (context, state) {
-      final authState = ref.read(authProvider);
-      final location = state.matchedLocation;
-      final isSplash = location == '/splash';
-      final isLoggingIn = location == '/login';
+      final status = ref.read(authProvider).status;
+      final loc = state.matchedLocation;
+      final seenOnboarding = ref.read(onboardingSeenProvider);
+      const publicPaths = {'/login', '/sign-up', '/forgot-password', '/onboarding'};
 
-      return switch (authState.status) {
-        // Still checking for a persisted session — stay on splash.
-        AuthStatus.unknown => isSplash ? null : '/splash',
-        // Signed in — bounce away from splash/login toward home.
-        AuthStatus.authenticated => (isSplash || isLoggingIn) ? '/home' : null,
-        // Not signed in — bounce everything except login toward login.
-        AuthStatus.unauthenticated => isLoggingIn ? null : '/login',
-      };
+      switch (status) {
+      // Still checking for a saved session: stay on splash.
+        case AuthStatus.unknown:
+          return loc == '/splash' ? null : '/splash';
+
+      // Signed in: keep them off splash and all auth/onboarding screens.
+        case AuthStatus.authenticated:
+          return (loc == '/splash' || publicPaths.contains(loc)) ? '/home' : null;
+
+      // Signed out.
+        case AuthStatus.unauthenticated:
+        // First launch: onboarding only.
+          if (!seenOnboarding) return loc == '/onboarding' ? null : '/onboarding';
+          // Onboarding done: never show splash/onboarding again, only public screens.
+          if (loc == '/splash' || loc == '/onboarding') return '/login';
+          return publicPaths.contains(loc) ? null : '/login';
+      }
     },
     routes: [
       GoRoute(
@@ -59,18 +74,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/change-password',
         builder: (context, state) => const ChangePasswordScreen(),
       ),
-      GoRoute(
-        path: '/settings',
-        builder: (context, state) => const SettingsScreen(),
-      ),
+      GoRoute(path: '/onboarding', builder: (context, state) => const OnboardingScreen()),
+      GoRoute(path: '/sign-up', builder: (context, state) => const SignUpScreen()),
+      GoRoute(path: '/forgot-password', builder: (context, state) => const ForgotPasswordScreen()),
       ShellRoute(
-        builder: (context, state, child) {
-          final title = switch (state.matchedLocation) {
-            '/profile' => 'Profile',
-            _ => 'Home',
-          };
-          return AppShell(title: title, child: child);
-        },
+        builder: (context, state, child) => AppShell(child: child),
         routes: [
           GoRoute(
             path: '/home',
@@ -79,6 +87,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/profile',
             builder: (context, state) => const ProfileScreen(),
+          ),
+          GoRoute(
+            path: '/settings',
+            builder: (context, state) => const SettingsScreen(),
           ),
         ],
       ),

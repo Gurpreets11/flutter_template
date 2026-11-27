@@ -2,9 +2,12 @@ import 'package:core_package/core_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/form_validators.dart';
+import '../../../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
+import '../utils/auth_error_listener.dart';
 
-/// The change-password screen — current/new/confirm password fields
+/// The change-password screen - current/new/confirm password fields
 /// wired to [authProvider.changePassword].
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   /// Creates a [ChangePasswordScreen].
@@ -31,6 +34,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    final successMessage = AppLocalizations.of(context).passwordUpdated;
 
     final success = await ref.read(authProvider.notifier).changePassword(
           currentPassword: _currentPasswordController.text,
@@ -38,25 +42,20 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
         );
 
     if (success && mounted) {
-      AppSnackbar.showSuccess(context, 'Password updated.');
+      AppSnackbar.showSuccess(context, successMessage);
       Navigator.of(context).pop();
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final config = AppThemeScope.of(context);
     final authState = ref.watch(authProvider);
-
-    ref.listen(authProvider, (previous, next) {
-      if (next.errorMessage != null &&
-          next.errorMessage != previous?.errorMessage) {
-        AppSnackbar.showError(context, next.errorMessage!);
-      }
-    });
+    listenForAuthErrors(context, ref);
 
     return Scaffold(
-      appBar: const AppCommonBar(title: 'Change password'),
+      appBar: AppCommonBar(title: l10n.changePassword),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(config.spacing.lg),
@@ -66,40 +65,34 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AppTextField(
-                  label: 'Current password',
+                  label: l10n.currentPassword,
                   controller: _currentPasswordController,
                   obscureText: true,
                   prefixIcon: Icons.lock_outline,
-                  validator: Validators.required(),
+                  validator: FormValidators.required(l10n),
                 ),
                 SizedBox(height: config.spacing.sm),
                 AppTextField(
-                  label: 'New password',
+                  label: l10n.newPassword,
                   controller: _newPasswordController,
                   obscureText: true,
                   prefixIcon: Icons.lock_reset_outlined,
-                  validator: Validators.compose([
-                    Validators.required(),
-                    Validators.password(),
-                  ]),
+                  validator: FormValidators.password(l10n),
                 ),
                 SizedBox(height: config.spacing.sm),
                 AppTextField(
-                  label: 'Confirm new password',
+                  label: l10n.confirmNewPassword,
                   controller: _confirmPasswordController,
                   obscureText: true,
                   prefixIcon: Icons.lock_reset_outlined,
-                  validator: Validators.compose([
-                    Validators.required(),
-                    Validators.matches(
-                      () => _newPasswordController.text,
-                      message: 'Passwords do not match.',
-                    ),
-                  ]),
+                  validator: FormValidators.confirmPassword(
+                    l10n,
+                    () => _newPasswordController.text,
+                  ),
                 ),
                 SizedBox(height: config.spacing.lg),
                 AppButton(
-                  label: 'Update password',
+                  label: l10n.updatePassword,
                   isLoading: authState.isLoading,
                   onPressed: _submit,
                 ),

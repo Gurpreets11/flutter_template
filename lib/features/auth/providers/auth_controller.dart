@@ -79,4 +79,68 @@ class AuthController extends StateNotifier<AuthState> {
       },
     );
   }
+
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    final result = await _authService.signUp(
+      name: name,
+      email: email,
+      password: password,
+    );
+    return result.when(
+      onSuccess: (_) {
+        state = state.copyWith(isLoading: false);
+        return true;
+      },
+      onFailure: (failure) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage: failure.message,
+        );
+        return false;
+      },
+    );
+  }
+
+  Future<bool> sendPasswordReset({required String email}) async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    final result = await _authService.sendPasswordReset(email: email);
+    return result.when(
+      onSuccess: (_) {
+        state = state.copyWith(isLoading: false);
+        return true;
+      },
+      onFailure: (failure) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage: failure.message,
+        );
+        return false;
+      },
+    );
+  }
+
+  /// Deletes the account and signs the user out. The router redirect
+  /// then moves the app to the login screen.
+  Future<bool> deleteAccount() async {
+    state = state.copyWith(isLoading: true, clearError: true);
+    final result = await _authService.deleteAccount();
+    return result.when(
+      onSuccess: (_) {
+        state = const AuthState(status: AuthStatus.unauthenticated);
+        return true;
+      },
+      onFailure: (failure) {
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage: failure.message,
+        );
+        return false;
+      },
+    );
+  }
 }

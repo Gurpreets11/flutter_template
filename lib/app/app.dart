@@ -1,10 +1,11 @@
 import 'package:core_package/core_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:flutter_template/l10n/app_localizations.dart';
 import '../core/constants/app_constants.dart';
 import '../features/auth/providers/auth_provider.dart';
 import '../features/settings/providers/font_scale_controller.dart';
+import '../features/settings/providers/locale_controller.dart';
 import '../features/settings/providers/theme_mode_controller.dart';
 import '../theme/app_theme.dart';
 import 'app_providers.dart';
@@ -29,6 +30,7 @@ class StarterApp extends ConsumerWidget {
     final connectivityService = ref.watch(connectivityServiceProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
     final fontScale = ref.watch(fontScaleControllerProvider);
+    final locale = ref.watch(localeControllerProvider);
     final featureFlags = ref.watch(featureFlagsProvider);
     final biometricLockService = ref.watch(biometricLockServiceProvider);
     final updateCheckService = ref.watch(updateCheckServiceProvider);
@@ -41,7 +43,10 @@ class StarterApp extends ConsumerWidget {
         theme: starterThemeConfig.toThemeData(),
         darkTheme: starterThemeConfig.toThemeData(brightness: Brightness.dark),
         themeMode: themeMode,
+        locale: locale,
         routerConfig: router,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => UpdateRequiredGate(
           enabled: featureFlags.enableForceUpdateCheck,
           service: updateCheckService,

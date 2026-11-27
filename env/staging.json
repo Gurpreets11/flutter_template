@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "staging",
+  "API_BASE_URL": "https://api.staging.example.com",
+  "USE_MOCK_AUTH": false,
+  "ENABLE_CRASH_REPORTING": true
+}

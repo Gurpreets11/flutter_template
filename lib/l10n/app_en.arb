@@ -1,0 +1,129 @@
+{
+  "@@locale": "en",
+  "signUpTitle": "Create account",
+  "signUpSubtitle": "Join us in a few quick steps",
+  "nameLabel": "Full name",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "confirmPasswordLabel": "Confirm password",
+  "createAccount": "Create account",
+  "alreadyHaveAccount": "Already have an account?",
+  "signIn": "Sign in",
+  "noAccount": "New here?",
+  "signUp": "Sign up",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordTitle": "Reset password",
+  "forgotPasswordSubtitle": "Enter your email and we'll send you a reset link",
+  "sendResetLink": "Send reset link",
+  "resetLinkSent": "Check your inbox",
+  "resetLinkSentBody": "If an account exists for that email, a reset link is on its way.",
+  "backToLogin": "Back to sign in",
+  "errRequired": "This field is required",
+  "errInvalidEmail": "Enter a valid email address",
+  "errPasswordMismatch": "Passwords don't match",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get started",
+  "onboarding1Title": "Welcome",
+  "onboarding1Body": "A clean, ready-to-use starting point for your next app.",
+  "onboarding2Title": "Stay in sync",
+  "onboarding2Body": "Your data stays up to date across every screen and session.",
+  "onboarding3Title": "Make it yours",
+  "onboarding3Body": "Pick a theme, adjust the text size and set things up your way.",
+  "homeGreeting": "Hello there",
+  "homeSubtitle": "Here's what's happening today",
+  "noInternet": "No internet connection",
+  "pressBackAgainToExit": "Press back again to exit",
+  "logoutTitle": "Log out?",
+  "logoutMessage": "You'll need to sign in again to continue.",
+  "logoutConfirm": "Log out",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to continue",
+  "accountCreated": "Account created. Please sign in.",
+  "notFoundTitle": "Page not found",
+  "notFoundMessage": "The page you're looking for doesn't exist or has moved.",
+  "goHome": "Go home",
+  "navHome": "Home",
+  "navProfile": "Profile",
+  "navSettings": "Settings",
+  "errPasswordRules": "Password must be at least {minLength} characters and include a letter and a number.",
+  "@errPasswordRules": {
+    "placeholders": {
+      "minLength": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "ok": "OK",
+  "settingsTitle": "Settings",
+  "sectionAccount": "Account",
+  "sectionAppearance": "Appearance",
+  "sectionNotifications": "Notifications",
+  "sectionSupport": "Support",
+  "changePassword": "Change password",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "updatePassword": "Update password",
+  "passwordUpdated": "Password updated.",
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete account?",
+  "deleteAccountMessage": "This permanently deletes your account and data. This can't be undone.",
+  "deleteAccountConfirm": "Delete",
+  "themeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "fontSizeLabel": "Font size",
+  "fontSmall": "Small",
+  "fontMedium": "Medium",
+  "fontLarge": "Large",
+  "languageLabel": "Language",
+  "languageSystem": "System default",
+  "pushNotifications": "Push notifications",
+  "contactUs": "Contact us",
+  "contactMessage": "Reach us at {email} for help or feedback.",
+  "@contactMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutUs": "About us",
+  "aboutTitle": "About {appName}",
+  "@aboutTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "versionUnavailable": "Version information unavailable.",
+  "appNameVersion": "{appName} v{version}",
+  "@appNameVersion": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "Privacy policy",
+  "termsOfService": "Terms of service",
+  "couldNotOpenLink": "Couldn't open the link.",
+  "profileTitle": "Profile",
+  "noProfileTitle": "No profile to show",
+  "noProfileMessage": "Sign in to view your profile."
+}

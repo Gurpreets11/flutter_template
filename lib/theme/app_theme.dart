@@ -1,16 +1,17 @@
 import 'package:core_package/core_package.dart';
-import 'package:flutter/material.dart';
+
+import 'app_palette.dart';
 
 /// This app's brand theme configuration.
 ///
 /// **This is the one file a new app built from this template needs to
-/// change to look different** — nothing else in `features/` or `shell/`
-/// hardcodes a color. Replace these values with the real brand palette
-/// for whatever app you've scaffolded from this template.
+/// change to look different** - and it only wires [AppPalette] into
+/// [AppThemeConfig]. Change the colors in `app_palette.dart`; nothing in
+/// `features/` or `shared/` hardcodes a color.
 const AppThemeConfig starterThemeConfig = AppThemeConfig(
-  primary: Color(0xFF1565C0),
-  secondary: Color(0xFF00897B),
-  background: Color(0xFFF7F7F7),
-  surface: Colors.white,
-  error: Color(0xFFD32F2F),
+  primary: AppPalette.primary,
+  secondary: AppPalette.secondary,
+  background: AppPalette.background,
+  surface: AppPalette.surface,
+  error: AppPalette.error,
 );

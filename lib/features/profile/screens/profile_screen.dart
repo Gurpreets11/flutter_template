@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/logout_tile.dart';
 import '../../auth/providers/auth_provider.dart';
 
-/// The profile screen — shows the current user's details with actions
+/// The profile screen - shows the current user's details with actions
 /// to change their password or log out. New apps built from this
 /// template extend this with real profile fields (avatar upload,
 /// organization, role, etc.) as the backend supports them.
@@ -15,85 +17,79 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final config = AppThemeScope.of(context);
-    final authState = ref.watch(authProvider);
-    final user = authState.user;
+    final user = ref.watch(authProvider).user;
 
-    if (user == null) {
-      return const AppEmptyState(
-        title: 'No profile to show',
-        message: 'Sign in to view your profile.',
-      );
-    }
-
-    return SingleChildScrollView(
-      padding: EdgeInsets.all(config.spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppCard(
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 28,
-                  backgroundColor: config.primary,
-                  child: Text(
-                    user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                    style: TextStyle(
-                      color: config.onPrimary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w600,
+    return Scaffold(
+      appBar: AppCommonBar(title: l10n.profileTitle),
+      body: user == null
+          ? AppEmptyState(
+              title: l10n.noProfileTitle,
+              message: l10n.noProfileMessage,
+            )
+          : SingleChildScrollView(
+              // Bottom padding keeps content clear of the floating nav bar.
+              padding: EdgeInsets.fromLTRB(
+                config.spacing.md,
+                config.spacing.md,
+                config.spacing.md,
+                110,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppCard(
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 28,
+                          backgroundColor: config.primary,
+                          child: Text(
+                            user.name.isNotEmpty
+                                ? user.name[0].toUpperCase()
+                                : '?',
+                            style: TextStyle(
+                              color: config.onPrimary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: config.spacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                user.name,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              SizedBox(height: config.spacing.xs / 2),
+                              Text(
+                                user.email,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                SizedBox(width: config.spacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        user.name,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      SizedBox(height: config.spacing.xs / 2),
-                      Text(
-                        user.email,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
+                  SizedBox(height: config.spacing.md),
+                  AppButton(
+                    label: l10n.changePassword,
+                    variant: AppButtonVariant.outlined,
+                    icon: Icons.lock_reset_outlined,
+                    onPressed: () => context.push('/change-password'),
                   ),
-                ),
-              ],
+                  SizedBox(height: config.spacing.md),
+                  LogoutTile(
+                    onLogout: () => ref.read(authProvider.notifier).logout(),
+                  ),
+                ],
+              ),
             ),
-          ),
-          SizedBox(height: config.spacing.md),
-          AppButton(
-            label: 'Change password',
-            variant: AppButtonVariant.outlined,
-            icon: Icons.lock_reset_outlined,
-            onPressed: () => context.push('/change-password'),
-          ),
-          SizedBox(height: config.spacing.sm),
-          AppButton(
-            label: 'Log out',
-            variant: AppButtonVariant.text,
-            icon: Icons.logout,
-            isLoading: authState.isLoading,
-            onPressed: () async {
-              final confirmed = await AppDialogs.showConfirm(
-                context,
-                title: 'Log out?',
-                message: 'You\'ll need to sign in again to continue.',
-                confirmLabel: 'Log out',
-                isDestructive: true,
-              );
-              if (confirmed) {
-                await ref.read(authProvider.notifier).logout();
-              }
-            },
-          ),
-        ],
-      ),
     );
   }
 }

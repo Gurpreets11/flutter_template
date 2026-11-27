@@ -1,115 +1,69 @@
 import 'package:core_package/core_package.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../features/auth/providers/auth_provider.dart';
+import '../l10n/app_localizations.dart';
+import 'widgets/shell_back_handler.dart';
 
-/// Wraps every authenticated screen with a consistent [AppCommonBar]
-/// (title, 3-dot overflow menu), [AppBottomNavBar] (primary Home/
-/// Profile switching), and [AppNavigationDrawer] (hamburger-triggered,
-/// for the same Settings/Log out actions as the overflow menu — some
-/// users reach for the drawer, others for the overflow menu, so both
-/// are wired to the same actions rather than splitting functionality
-/// across them).
+/// Wraps every authenticated screen with the floating bottom navigation
+/// bar (Home / Profile / Settings) and the Android back-button behavior
+/// (back goes to Home first; on Home, press back twice to exit).
+///
+/// The offline banner is provided once at the app root by
+/// [AppConnectivityBanner] (see `app/app.dart`), so it is not repeated
+/// here.
 ///
 /// ```dart
 /// ShellRoute(
-///   builder: (context, state, child) => AppShell(title: 'Home', child: child),
+///   builder: (context, state, child) => AppShell(child: child),
 ///   routes: [...],
 /// )
 /// ```
-class AppShell extends ConsumerWidget {
+class AppShell extends StatelessWidget {
   /// Creates an [AppShell].
-  const AppShell({required this.title, required this.child, super.key});
-
-  /// The current screen's title, shown in the [AppCommonBar].
-  final String title;
+  const AppShell({required this.child, super.key});
 
   /// The routed screen content.
   final Widget child;
 
-  static const _tabRoutes = ['/home', '/profile'];
+  static const _tabRoutes = ['/home', '/profile', '/settings'];
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(authProvider);
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final location = GoRouterState.of(context).matchedLocation;
-    final currentTabIndex = _tabRoutes.indexOf(location).clamp(0, 1);
+    final currentTabIndex =
+        _tabRoutes.indexOf(location).clamp(0, _tabRoutes.length - 1);
 
-    Future<void> handleLogout() async {
-      final confirmed = await AppDialogs.showConfirm(
-        context,
-        title: 'Log out?',
-        message: 'You\'ll need to sign in again to continue.',
-        confirmLabel: 'Log out',
-        isDestructive: true,
-      );
-      if (confirmed) {
-        await ref.read(authProvider.notifier).logout();
-      }
-    }
-
-    return Scaffold(
-      appBar: AppCommonBar(
-        title: title,
-        overflowMenuItems: [
-          AppOverflowMenuItem(
-            label: 'Settings',
-            icon: Icons.settings_outlined,
-            onTap: () => context.push('/settings'),
-          ),
-          AppOverflowMenuItem(
-            label: 'Log out',
-            icon: Icons.logout,
-            isDestructive: true,
-            onTap: handleLogout,
-          ),
-        ],
-      ),
-      drawer: AppNavigationDrawer(
-        header: UserAccountsDrawerHeader(
-          accountName: Text(authState.user?.name ?? ''),
-          accountEmail: Text(authState.user?.email ?? ''),
+    return ShellBackHandler(
+      isHome: location == _tabRoutes.first,
+      onGoHome: () => context.go(_tabRoutes.first),
+      message: l10n.pressBackAgainToExit,
+      child: Scaffold(
+        extendBody: true,
+        body: child,
+        bottomNavigationBar: AppFloatingNavBar(
+          currentIndex: currentTabIndex,
+          onTap: (index) => context.go(_tabRoutes[index]),
+          items: [
+            AppNavItem(
+              icon: Icons.home_outlined,
+              selectedIcon: Icons.home_rounded,
+              label: l10n.navHome,
+            ),
+            AppNavItem(
+              icon: Icons.person_outline_rounded,
+              selectedIcon: Icons.person_rounded,
+              label: l10n.navProfile,
+            ),
+            AppNavItem(
+              icon: Icons.settings_outlined,
+              selectedIcon: Icons.settings_rounded,
+              label: l10n.navSettings,
+            ),
+          ],
         ),
-        items: [
-          AppDrawerItem(
-            label: 'Settings',
-            icon: Icons.settings_outlined,
-            onTap: () {
-              Navigator.of(context).pop();
-              context.push('/settings');
-            },
-          ),
-        ],
-        footerItems: [
-          AppDrawerItem(
-            label: 'Log out',
-            icon: Icons.logout,
-            onTap: () {
-              Navigator.of(context).pop();
-              handleLogout();
-            },
-          ),
-        ],
       ),
-      bottomNavigationBar: AppBottomNavBar(
-        currentIndex: currentTabIndex,
-        onTap: (index) => context.go(_tabRoutes[index]),
-        items: const [
-          AppBottomNavItem(
-            label: 'Home',
-            icon: Icons.dashboard_outlined,
-            selectedIcon: Icons.dashboard,
-          ),
-          AppBottomNavItem(
-            label: 'Profile',
-            icon: Icons.person_outline,
-            selectedIcon: Icons.person,
-          ),
-        ],
-      ),
-      body: child,
     );
   }
 }

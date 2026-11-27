@@ -1,10 +1,16 @@
 import 'package:core_package/core_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/network/network_guard.dart';
+import '../../../core/utils/form_validators.dart';
+import '../../../l10n/app_localizations.dart';
 import '../providers/auth_provider.dart';
+import '../utils/auth_error_listener.dart';
+import '../widgets/auth_header.dart';
 
-/// The login screen — email/password form wired to [authProvider].
+/// The login screen - email/password form wired to [authProvider].
 /// Router redirect handles navigating to `/home` once login succeeds.
 class LoginScreen extends ConsumerStatefulWidget {
   /// Creates a [LoginScreen].
@@ -29,6 +35,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!ensureOnline(context, ref)) return;
+
     await ref.read(authProvider.notifier).login(
           _emailController.text.trim(),
           _passwordController.text,
@@ -37,75 +45,87 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final config = AppThemeScope.of(context);
     final authState = ref.watch(authProvider);
-
-    ref.listen(authProvider, (previous, next) {
-      if (next.errorMessage != null &&
-          next.errorMessage != previous?.errorMessage) {
-        AppSnackbar.showError(context, next.errorMessage!);
-      }
-    });
+    listenForAuthErrors(context, ref);
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
+      body: AppGradientBackground(
+        child: SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.all(config.spacing.lg),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(Icons.apps, size: 56, color: config.primary),
-                  SizedBox(height: config.spacing.md),
-                  Text(
-                    'Welcome back',
-                    style: Theme.of(context).textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  SizedBox(height: config.spacing.lg),
-                  AppTextField(
-                    label: 'Email',
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    prefixIcon: Icons.email_outlined,
-                    validator: Validators.compose([
-                      Validators.required(),
-                      Validators.email(),
-                    ]),
-                  ),
-                  SizedBox(height: config.spacing.sm),
-                  AppTextField(
-                    label: 'Password',
-                    controller: _passwordController,
-                    obscureText: _obscurePassword,
-                    prefixIcon: Icons.lock_outline,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility_outlined
-                            : Icons.visibility_off_outlined,
-                      ),
-                      onPressed: () {
-                        setState(() => _obscurePassword = !_obscurePassword);
-                      },
+            padding: const EdgeInsets.all(24),
+            child: AppStaggeredColumn(
+              children: [
+                AuthHeader(
+                  icon: Icons.lock_rounded,
+                  title: l10n.loginTitle,
+                  subtitle: l10n.loginSubtitle,
+                ),
+                const SizedBox(height: 28),
+                AppSoftCard(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AppTextField(
+                          label: l10n.emailLabel,
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          prefixIcon: Icons.email_outlined,
+                          validator: FormValidators.email(l10n),
+                        ),
+                        SizedBox(height: config.spacing.sm),
+                        AppTextField(
+                          label: l10n.passwordLabel,
+                          controller: _passwordController,
+                          obscureText: _obscurePassword,
+                          prefixIcon: Icons.lock_outline,
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscurePassword
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                            ),
+                            onPressed: () => setState(
+                              () => _obscurePassword = !_obscurePassword,
+                            ),
+                          ),
+                          validator: FormValidators.password(l10n),
+                        ),
+                        SizedBox(height: config.spacing.lg),
+                        AppAnimatedGradientButton(
+                          label: l10n.signIn,
+                          isLoading: authState.isLoading,
+                          onPressed: _submit,
+                        ),
+                        SizedBox(height: config.spacing.sm),
+                        AppButton(
+                          label: l10n.forgotPassword,
+                          variant: AppButtonVariant.text,
+                          onPressed: () => context.push('/forgot-password'),
+                        ),
+                      ],
                     ),
-                    validator: Validators.compose([
-                      Validators.required(),
-                      Validators.password(),
-                    ]),
                   ),
-                  SizedBox(height: config.spacing.lg),
-                  AppButton(
-                    label: 'Sign in',
-                    variant: AppButtonVariant.gradient,
-                    isLoading: authState.isLoading,
-                    onPressed: _submit,
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  l10n.noAccount,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                ),
+                SizedBox(height: config.spacing.sm),
+                AppButton(
+                  label: l10n.signUp,
+                  variant: AppButtonVariant.outlined,
+                  onPressed: () => context.push('/sign-up'),
+                ),
+              ],
             ),
           ),
         ),

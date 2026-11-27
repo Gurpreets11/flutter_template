@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "prod",
+  "API_BASE_URL": "https://api.example.com",
+  "USE_MOCK_AUTH": false,
+  "ENABLE_CRASH_REPORTING": true
+}

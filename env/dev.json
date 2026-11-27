@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "dev",
+  "API_BASE_URL": "https://api.dev.example.com",
+  "USE_MOCK_AUTH": true,
+  "ENABLE_CRASH_REPORTING": false
+}

@@ -1,0 +1,129 @@
+{
+  "@@locale": "es",
+  "signUpTitle": "Crear cuenta",
+  "signUpSubtitle": "Únete en unos pocos pasos",
+  "nameLabel": "Nombre completo",
+  "emailLabel": "Correo electrónico",
+  "passwordLabel": "Contraseña",
+  "confirmPasswordLabel": "Confirmar contraseña",
+  "createAccount": "Crear cuenta",
+  "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+  "signIn": "Iniciar sesión",
+  "noAccount": "¿Eres nuevo?",
+  "signUp": "Regístrate",
+  "forgotPassword": "¿Olvidaste tu contraseña?",
+  "forgotPasswordTitle": "Restablecer contraseña",
+  "forgotPasswordSubtitle": "Introduce tu correo y te enviaremos un enlace para restablecerla",
+  "sendResetLink": "Enviar enlace",
+  "resetLinkSent": "Revisa tu bandeja de entrada",
+  "resetLinkSentBody": "Si existe una cuenta con ese correo, el enlace va en camino.",
+  "backToLogin": "Volver a iniciar sesión",
+  "errRequired": "Este campo es obligatorio",
+  "errInvalidEmail": "Introduce un correo válido",
+  "errPasswordMismatch": "Las contraseñas no coinciden",
+  "onboardingSkip": "Omitir",
+  "onboardingNext": "Siguiente",
+  "onboardingGetStarted": "Comenzar",
+  "onboarding1Title": "Bienvenido",
+  "onboarding1Body": "Un punto de partida limpio y listo para tu próxima app.",
+  "onboarding2Title": "Siempre al día",
+  "onboarding2Body": "Tus datos se mantienen actualizados en todas las pantallas y sesiones.",
+  "onboarding3Title": "Hazla tuya",
+  "onboarding3Body": "Elige un tema, ajusta el tamaño del texto y configúrala a tu manera.",
+  "homeGreeting": "Hola",
+  "homeSubtitle": "Esto es lo que pasa hoy",
+  "noInternet": "Sin conexión a internet",
+  "pressBackAgainToExit": "Pulsa atrás otra vez para salir",
+  "logoutTitle": "¿Cerrar sesión?",
+  "logoutMessage": "Tendrás que iniciar sesión de nuevo para continuar.",
+  "logoutConfirm": "Cerrar sesión",
+  "loginTitle": "Bienvenido de nuevo",
+  "loginSubtitle": "Inicia sesión para continuar",
+  "accountCreated": "Cuenta creada. Inicia sesión.",
+  "notFoundTitle": "Página no encontrada",
+  "notFoundMessage": "La página que buscas no existe o se ha movido.",
+  "goHome": "Ir al inicio",
+  "navHome": "Inicio",
+  "navProfile": "Perfil",
+  "navSettings": "Ajustes",
+  "errPasswordRules": "La contraseña debe tener al menos {minLength} caracteres e incluir una letra y un número.",
+  "@errPasswordRules": {
+    "placeholders": {
+      "minLength": {
+        "type": "int"
+      }
+    }
+  },
+  "cancel": "Cancelar",
+  "ok": "Aceptar",
+  "settingsTitle": "Ajustes",
+  "sectionAccount": "Cuenta",
+  "sectionAppearance": "Apariencia",
+  "sectionNotifications": "Notificaciones",
+  "sectionSupport": "Soporte",
+  "changePassword": "Cambiar contraseña",
+  "currentPassword": "Contraseña actual",
+  "newPassword": "Nueva contraseña",
+  "confirmNewPassword": "Confirmar nueva contraseña",
+  "updatePassword": "Actualizar contraseña",
+  "passwordUpdated": "Contraseña actualizada.",
+  "deleteAccount": "Eliminar cuenta",
+  "deleteAccountTitle": "¿Eliminar cuenta?",
+  "deleteAccountMessage": "Esto elimina tu cuenta y tus datos de forma permanente. No se puede deshacer.",
+  "deleteAccountConfirm": "Eliminar",
+  "themeLabel": "Tema",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "fontSizeLabel": "Tamaño de fuente",
+  "fontSmall": "Pequeño",
+  "fontMedium": "Mediano",
+  "fontLarge": "Grande",
+  "languageLabel": "Idioma",
+  "languageSystem": "Predeterminado del sistema",
+  "pushNotifications": "Notificaciones push",
+  "contactUs": "Contáctanos",
+  "contactMessage": "Escríbenos a {email} para recibir ayuda o enviar comentarios.",
+  "@contactMessage": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutUs": "Acerca de nosotros",
+  "aboutTitle": "Acerca de {appName}",
+  "@aboutTitle": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLabel": "Versión {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "versionUnavailable": "Información de versión no disponible.",
+  "appNameVersion": "{appName} v{version}",
+  "@appNameVersion": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "Política de privacidad",
+  "termsOfService": "Términos del servicio",
+  "couldNotOpenLink": "No se pudo abrir el enlace.",
+  "profileTitle": "Perfil",
+  "noProfileTitle": "No hay perfil que mostrar",
+  "noProfileMessage": "Inicia sesión para ver tu perfil."
+}

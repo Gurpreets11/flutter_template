@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:core_package/core_package.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../models/user_model.dart';
 
 /// Authentication operations for this feature.
@@ -87,5 +88,42 @@ class AuthService {
     }
     // Demo only. Call the change-password endpoint in a real application.
     return const Result.success(null);
+  }
+
+  Future<Result<void>> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    if (password.length < AppConstants.minPasswordLength) {
+      return Result.failure(
+        ValidationFailure(
+          'Password must be at least ${AppConstants.minPasswordLength} '
+          'characters.',
+        ),
+      );
+    }
+    // Demo only. Call the register endpoint in a real application.
+    return const Result.success(null);
+  }
+
+  Future<Result<void>> sendPasswordReset({required String email}) async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    // Demo only. Call the forgot-password endpoint in a real application.
+    return const Result.success(null);
+  }
+
+  Future<Result<void>> deleteAccount() async {
+    await Future<void>.delayed(const Duration(milliseconds: 600));
+    // Demo only. Call the delete-account endpoint in a real application,
+    // then clear local data as below.
+    try {
+      await _storage.delete(key: _tokenKey);
+      await _storage.delete(key: _userKey);
+      return const Result.success(null);
+    } catch (error) {
+      return Result.failure(ExceptionMapper.toFailure(error));
+    }
   }
 }
