@@ -28,18 +28,28 @@ void main(List<String> args) {
     _fail('--id must look like com.company.app');
   }
   final pubspec = File('pubspec.yaml');
-  if (!pubspec.existsSync()) _fail('Run from the project root (pubspec.yaml not found).');
+  if (!pubspec.existsSync()) {
+    _fail('Run from the project root (pubspec.yaml not found).');
+  }
 
   final oldName = RegExp(r'^name:\s*(\S+)', multiLine: true)
       .firstMatch(pubspec.readAsStringSync())
       ?.group(1);
-  if (oldName == null) _fail('Could not read package name from pubspec.yaml');
+
+  if (oldName == null) {
+    _fail('Could not read package name from pubspec.yaml');
+  }
 
   final r = _Renamer(dry);
-  print(dry ? 'DRY RUN - no files will be changed.\n' : 'Renaming $oldName -> $name ...\n');
+  print(dry
+      ? 'DRY RUN - no files will be changed.\n'
+      : 'Renaming $oldName -> $name ...\n');
 
   // 1. pubspec + Dart imports
-  r.edit(pubspec, (s) => s.replaceFirst(RegExp(r'^name:\s*\S+', multiLine: true), 'name: $name'));
+  r.edit(
+      pubspec,
+      (s) => s.replaceFirst(
+          RegExp(r'^name:\s*\S+', multiLine: true), 'name: $name'));
   for (final dir in ['lib', 'test', 'integration_test']) {
     final d = Directory(dir);
     if (!d.existsSync()) continue;
@@ -57,8 +67,10 @@ void main(List<String> args) {
 
   if (gradle != null) {
     final src = gradle.readAsStringSync();
-    final oldAppId = RegExp(r'applicationId\s*=?\s*"([^"]+)"').firstMatch(src)?.group(1);
-    final oldNs = RegExp(r'namespace\s*=?\s*"([^"]+)"').firstMatch(src)?.group(1);
+    final oldAppId =
+        RegExp(r'applicationId\s*=?\s*"([^"]+)"').firstMatch(src)?.group(1);
+    final oldNs =
+        RegExp(r'namespace\s*=?\s*"([^"]+)"').firstMatch(src)?.group(1);
 
     String swapIds(String s) {
       var out = s;
@@ -72,7 +84,8 @@ void main(List<String> args) {
       r.edit(File('android/app/src/$variant/AndroidManifest.xml'), (s) {
         var out = swapIds(s);
         if (variant == 'main') {
-          out = out.replaceFirst(RegExp(r'android:label="[^"]*"'), 'android:label="$label"');
+          out = out.replaceFirst(
+              RegExp(r'android:label="[^"]*"'), 'android:label="$label"');
         }
         return out;
       });
@@ -84,14 +97,16 @@ void main(List<String> args) {
 
   // 3. iOS
   r.edit(File('ios/Runner.xcodeproj/project.pbxproj'), (s) {
-    return s.replaceAllMapped(RegExp(r'PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);'), (m) {
+    return s.replaceAllMapped(RegExp(r'PRODUCT_BUNDLE_IDENTIFIER = ([^;]+);'),
+        (m) {
       final v = m.group(1)!;
       return 'PRODUCT_BUNDLE_IDENTIFIER = ${v.endsWith('.RunnerTests') ? '$id.RunnerTests' : id};';
     });
   });
   r.edit(File('ios/Runner/Info.plist'), (s) {
     return s.replaceAllMapped(
-      RegExp(r'(<key>(?:CFBundleDisplayName|CFBundleName)</key>\s*<string>)[^<]*(</string>)'),
+      RegExp(
+          r'(<key>(?:CFBundleDisplayName|CFBundleName)</key>\s*<string>)[^<]*(</string>)'),
       (m) => '${m[1]}$label${m[2]}',
     );
   });
@@ -99,7 +114,8 @@ void main(List<String> args) {
   print('\n${r.changed} file(s) ${dry ? 'would change' : 'changed'}.');
   if (!dry) {
     print('Next: flutter clean && flutter pub get, then review `git diff`.');
-    print('Also update README.md, web/ and windows/ names if you keep those platforms.');
+    print(
+        'Also update README.md, web/ and windows/ names if you keep those platforms.');
   }
 }
 
@@ -113,16 +129,17 @@ void _moveMainActivity(_Renamer r, String newId) {
       final base = _n(f.path).split('/').last;
       if (base != 'MainActivity.kt' && base != 'MainActivity.java') continue;
 
-      final updated = f
-          .readAsStringSync()
-          .replaceFirst(RegExp(r'^package\s+[\w.]+', multiLine: true), 'package $newId');
-      final target = File('${_n(root.path)}/${newId.replaceAll('.', '/')}/$base');
+      final updated = f.readAsStringSync().replaceFirst(
+          RegExp(r'^package\s+[\w.]+', multiLine: true), 'package $newId');
+      final target =
+          File('${_n(root.path)}/${newId.replaceAll('.', '/')}/$base');
 
       if (_n(target.path) == _n(f.path)) {
         r.edit(f, (_) => updated);
         continue;
       }
-      print('${r.dry ? '[dry-run] would move' : 'moved'}: ${f.path} -> ${target.path}');
+      print(
+          '${r.dry ? '[dry-run] would move' : 'moved'}: ${f.path} -> ${target.path}');
       r.changed++;
       if (!r.dry) {
         target.parent.createSync(recursive: true);
@@ -136,7 +153,9 @@ void _moveMainActivity(_Renamer r, String newId) {
 
 void _pruneEmpty(Directory dir, Directory stop) {
   var cur = dir;
-  while (_n(cur.path) != _n(stop.path) && cur.existsSync() && cur.listSync().isEmpty) {
+  while (_n(cur.path) != _n(stop.path) &&
+      cur.existsSync() &&
+      cur.listSync().isEmpty) {
     final parent = cur.parent;
     cur.deleteSync();
     cur = parent;
