@@ -1,6 +1,7 @@
 import 'package:core_package/core_package.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/analytics/analytics_service.dart';
 import '../services/auth_service.dart';
 import 'auth_controller.dart';
 import 'auth_state.dart';
@@ -15,5 +16,8 @@ final authServiceProvider = Provider<AuthService>((ref) {
 
 /// Shared authentication state for the whole application.
 final authProvider = StateNotifierProvider<AuthController, AuthState>((ref) {
-  return AuthController(authService: ref.watch(authServiceProvider));
+  return AuthController(
+    authService: ref.watch(authServiceProvider),
+    analytics: ref.watch(analyticsServiceProvider),
+  );
 });

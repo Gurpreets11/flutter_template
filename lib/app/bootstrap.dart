@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -45,7 +44,9 @@ Future<void> bootstrap(
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  final crash = AppEnv.enableCrashReporting ? (reporter ?? ConsoleCrashReporter()) : ConsoleCrashReporter();
+  final crash = AppEnv.enableCrashReporting
+      ? (reporter ?? ConsoleCrashReporter())
+      : ConsoleCrashReporter();
   await crash.init();
 
   FlutterError.onError = (details) {

@@ -1,16 +1,16 @@
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-bool _isOnline(List<ConnectivityResult> results) =>
-    results.isNotEmpty && results.any((r) => r != ConnectivityResult.none);
+import '../../app/app_providers.dart';
 
-/// true = a network interface is available, false = offline.
+/// true = a network is available, false = offline. Backed by
+/// core_package's [ConnectivityService] (the same source as the app-wide
+/// offline banner), so there is a single connectivity source of truth.
 ///
-/// Note: connectivity_plus reports whether a network is *connected*, not
-/// whether the internet is reachable (captive portals, dead Wi-Fi). Real
-/// request failures should still be handled by your ApiClient error path.
+/// Note: this reports whether a network is *connected*, not whether the
+/// internet is reachable (captive portals, dead Wi-Fi). Real request
+/// failures should still be handled by your ApiClient error path.
 final isOnlineProvider = StreamProvider<bool>((ref) async* {
-  final connectivity = Connectivity();
-  yield _isOnline(await connectivity.checkConnectivity());
-  yield* connectivity.onConnectivityChanged.map(_isOnline).distinct();
+  final service = ref.watch(connectivityServiceProvider);
+  yield await service.isConnected;
+  yield* service.onConnectivityChanged.distinct();
 });

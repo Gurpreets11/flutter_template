@@ -27,6 +27,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _obscurePassword = true;
 
   @override
+  void initState() {
+    super.initState();
+    // If the user was signed out because the session expired, say so once.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (ref.read(authProvider).sessionExpired) {
+        AppSnackbar.showWarning(
+          context,
+          AppLocalizations.of(context).sessionExpired,
+        );
+        ref.read(authProvider.notifier).clearSessionExpired();
+      }
+    });
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -96,7 +112,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           validator: FormValidators.password(l10n),
                         ),
                         SizedBox(height: config.spacing.lg),
-                        AppAnimatedGradientButton(
+                        AppButton(
+                          variant: AppButtonVariant.gradient,
                           label: l10n.signIn,
                           isLoading: authState.isLoading,
                           onPressed: _submit,

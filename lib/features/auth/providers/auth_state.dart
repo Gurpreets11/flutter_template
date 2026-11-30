@@ -26,6 +26,7 @@ class AuthState {
     this.user,
     this.isLoading = false,
     this.errorMessage,
+    this.sessionExpired = false,
   });
 
   /// The current auth status, used by the router's redirect logic.
@@ -41,6 +42,11 @@ class AuthState {
   /// The most recent operation's error message, if any.
   final String? errorMessage;
 
+  /// `true` when the user was signed out because the session expired
+  /// (token refresh failed). The login screen shows a notice once and
+  /// clears it.
+  final bool sessionExpired;
+
   /// Returns a copy with the given fields replaced. Pass
   /// `clearError: true` to explicitly null out [errorMessage] (since
   /// the default `copyWith` pattern can't distinguish "leave unchanged"
@@ -51,12 +57,14 @@ class AuthState {
     bool? isLoading,
     String? errorMessage,
     bool clearError = false,
+    bool? sessionExpired,
   }) {
     return AuthState(
       status: status ?? this.status,
       user: user ?? this.user,
       isLoading: isLoading ?? this.isLoading,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      sessionExpired: sessionExpired ?? this.sessionExpired,
     );
   }
 }

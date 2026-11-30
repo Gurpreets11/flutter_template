@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../../core/constants/app_constants.dart';
+import '../../../core/rating/rate_app_service.dart';
 import '../../../core/utils/url_opener.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/logout_tile.dart';
@@ -234,6 +235,14 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const Divider(height: 1),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.star_outline_rounded),
+                  title: Text(l10n.rateApp),
+                  trailing: const Icon(Icons.open_in_new, size: 18),
+                  onTap: () => _rateApp(context, ref, l10n),
+                ),
+                const Divider(height: 1),
                 FutureBuilder<PackageInfo>(
                   future: PackageInfo.fromPlatform(),
                   builder: (context, snapshot) {
@@ -335,6 +344,20 @@ class SettingsScreen extends ConsumerWidget {
         message: l10n.contactMessage(AppConstants.supportEmail),
         dismissLabel: l10n.ok,
       );
+    }
+  }
+
+  Future<void> _rateApp(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    try {
+      await ref.read(rateAppServiceProvider).openStoreListing();
+    } catch (_) {
+      if (context.mounted) {
+        AppSnackbar.showError(context, l10n.couldNotOpenLink);
+      }
     }
   }
 

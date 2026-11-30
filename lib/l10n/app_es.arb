@@ -125,5 +125,7 @@
   "couldNotOpenLink": "No se pudo abrir el enlace.",
   "profileTitle": "Perfil",
   "noProfileTitle": "No hay perfil que mostrar",
-  "noProfileMessage": "Inicia sesión para ver tu perfil."
+  "noProfileMessage": "Inicia sesión para ver tu perfil.",
+  "rateApp": "Calificar la app",
+  "sessionExpired": "Tu sesión expiró. Inicia sesión de nuevo."
 }

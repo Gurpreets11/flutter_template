@@ -134,7 +134,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           ),
                         ),
                         SizedBox(height: config.spacing.lg),
-                        AppAnimatedGradientButton(
+                        AppButton(
+                          variant: AppButtonVariant.gradient,
                           label: l10n.createAccount,
                           isLoading: authState.isLoading,
                           onPressed: _submit,

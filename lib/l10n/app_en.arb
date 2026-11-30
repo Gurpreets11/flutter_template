@@ -125,5 +125,7 @@
   "couldNotOpenLink": "Couldn't open the link.",
   "profileTitle": "Profile",
   "noProfileTitle": "No profile to show",
-  "noProfileMessage": "Sign in to view your profile."
+  "noProfileMessage": "Sign in to view your profile.",
+  "rateApp": "Rate this app",
+  "sessionExpired": "Your session expired. Please sign in again."
 }

@@ -91,7 +91,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                                   validator: FormValidators.email(l10n),
                                 ),
                                 SizedBox(height: config.spacing.lg),
-                                AppAnimatedGradientButton(
+                                AppButton(
+                                  variant: AppButtonVariant.gradient,
                                   label: l10n.sendResetLink,
                                   isLoading: authState.isLoading,
                                   onPressed: _submit,

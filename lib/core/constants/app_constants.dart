@@ -23,4 +23,14 @@ abstract final class AppConstants {
 
   /// Default page size for paginated list screens.
   static const defaultPageSize = 10;
+
+  /// Number of app sessions before the rate-the-app prompt can appear.
+  static const rateAppMinSessions = 5;
+
+  /// Minimum time between rate-the-app prompts.
+  static const rateAppCooldown = Duration(days: 90);
+
+  /// The app's App Store id (digits only), needed by the "Rate this app"
+  /// settings row on iOS. Leave empty until the app is published.
+  static const iosAppStoreId = '';
 }

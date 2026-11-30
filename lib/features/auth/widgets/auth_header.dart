@@ -42,11 +42,14 @@ class AuthHeader extends StatelessWidget {
           child: Icon(icon, color: scheme.onPrimary, size: 32),
         ),
         const SizedBox(height: 24),
-        Text(title, style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700)),
+        Text(title,
+            style: theme.textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Text(
           subtitle,
-          style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+          style: theme.textTheme.bodyLarge
+              ?.copyWith(color: scheme.onSurfaceVariant),
         ),
       ],
     );

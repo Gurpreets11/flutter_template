@@ -1,4 +1,4 @@
- import 'package:core_package/core_package.dart';
+import 'package:core_package/core_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_template/l10n/app_localizations.dart';
@@ -86,15 +86,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       width: i == _index ? 28 : 8,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: i == _index ? scheme.primary : scheme.primary.withValues(alpha: 0.25),
+                        color: i == _index
+                            ? scheme.primary
+                            : scheme.primary.withValues(alpha: 0.25),
                       ),
                     ),
                 ],
               ),
               Padding(
                 padding: const EdgeInsets.all(24),
-                child: AppAnimatedGradientButton(
-                  label: isLast ? l10n.onboardingGetStarted : l10n.onboardingNext,
+                child: AppButton(
+                  variant: AppButtonVariant.gradient,
+                  label:
+                      isLast ? l10n.onboardingGetStarted : l10n.onboardingNext,
                   onPressed: isLast
                       ? _finish
                       : () => _controller.nextPage(
@@ -112,7 +116,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _OnboardingPage extends StatelessWidget {
-  const _OnboardingPage({required this.icon, required this.title, required this.body});
+  const _OnboardingPage(
+      {required this.icon, required this.title, required this.body});
 
   final IconData icon;
   final String title;
@@ -152,13 +157,15 @@ class _OnboardingPage extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+            style: theme.textTheme.bodyLarge
+                ?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

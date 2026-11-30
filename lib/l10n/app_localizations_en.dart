@@ -288,4 +288,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noProfileMessage => 'Sign in to view your profile.';
+
+  @override
+  String get rateApp => 'Rate this app';
+
+  @override
+  String get sessionExpired => 'Your session expired. Please sign in again.';
 }

@@ -289,4 +289,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noProfileMessage => 'Inicia sesión para ver tu perfil.';
+
+  @override
+  String get rateApp => 'Calificar la app';
+
+  @override
+  String get sessionExpired => 'Tu sesión expiró. Inicia sesión de nuevo.';
 }

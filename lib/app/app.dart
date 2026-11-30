@@ -55,6 +55,11 @@ class StarterApp extends ConsumerWidget {
             service: biometricLockService,
             child: AppConnectivityBanner(
               connectivityService: connectivityService,
+              message: Localizations.of<AppLocalizations>(
+                    context,
+                    AppLocalizations,
+                  )?.noInternet ??
+                  'No internet connection',
               child: MediaQuery(
                 data: MediaQuery.of(
                   context,

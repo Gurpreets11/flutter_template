@@ -24,7 +24,8 @@ class NotFoundScreen extends StatelessWidget {
               child: AppStaggeredColumn(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.explore_off_rounded, size: 80, color: scheme.primary),
+                  Icon(Icons.explore_off_rounded,
+                      size: 80, color: scheme.primary),
                   const SizedBox(height: 24),
                   Text(
                     l10n.notFoundTitle,

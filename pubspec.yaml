@@ -6,7 +6,7 @@ description: >
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 2.0.0
+version: 2.1.0
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -20,7 +20,7 @@ dependencies:
   core_package:
     git:
       url: https://github.com/Gurpreets11/core_package.git
-      ref: v0.8.2
+      ref: v0.9.2
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2                  # or: flutter pub add intl:any
@@ -32,12 +32,15 @@ dependencies:
   package_info_plus: ^8.0.2
   connectivity_plus: ^6.1.5
   url_launcher: ^6.3.0
+  in_app_review: ^2.0.9
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   mocktail: ^1.0.3
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.6
 
 flutter:
   generate: true             # add under the existing `flutter:` block
@@ -68,3 +71,26 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+# App icon. Replace the images in assets/icon/, then run:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  adaptive_icon_background: '#6168E8'
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  remove_alpha_ios: true
+
+# Native splash (shown before Flutter starts). Replace assets/splash/
+# splash_logo.png and keep the colors in sync with AppPalette, then run:
+#   dart run flutter_native_splash:create
+flutter_native_splash:
+  color: '#F7F8FF'
+  image: assets/splash/splash_logo.png
+  color_dark: '#14151F'
+  image_dark: assets/splash/splash_logo.png
+  android_12:
+    color: '#F7F8FF'
+    image: assets/splash/splash_logo.png
+    color_dark: '#14151F'
+    image_dark: assets/splash/splash_logo.png

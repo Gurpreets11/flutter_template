@@ -5,7 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(prefs)], ...)
 /// If your app_providers.dart already exposes one, reuse it instead.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
-  (ref) => throw UnimplementedError('Override sharedPreferencesProvider in main()'),
+  (ref) =>
+      throw UnimplementedError('Override sharedPreferencesProvider in main()'),
 );
 
 class OnboardingController extends Notifier<bool> {

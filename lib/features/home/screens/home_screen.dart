@@ -42,12 +42,14 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           Text(
                             l10n.homeGreeting,
-                            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+                            style: theme.textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             l10n.homeSubtitle,
-                            style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: scheme.onSurfaceVariant),
                           ),
                         ],
                       ),
@@ -59,7 +61,8 @@ class HomeScreen extends StatelessWidget {
                         shape: BoxShape.circle,
                         gradient: AppPalette.primaryGradient,
                       ),
-                      child: Icon(Icons.person_rounded, color: scheme.onPrimary),
+                      child:
+                          Icon(Icons.person_rounded, color: scheme.onPrimary),
                     ),
                   ],
                 ),
@@ -80,7 +83,8 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text(
                         'Replace this card with your app\'s key metric or call to action.',
-                        style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                            color: Colors.white.withValues(alpha: 0.9)),
                       ),
                     ],
                   ),

@@ -17,6 +17,7 @@ class AuthService {
   final SecureStorageService _storage;
 
   static const _tokenKey = 'auth_token';
+  static const _refreshKey = 'auth_refresh_token';
   static const _userKey = 'auth_user';
 
   Future<UserModel?> currentUser() async {
@@ -31,6 +32,29 @@ class AuthService {
       );
     } catch (error) {
       AppLogger.error('Failed to read cached user', error: error);
+      return null;
+    }
+  }
+
+  /// The current access token, used by `AuthInterceptor`.
+  Future<String?> readToken() => _storage.read(key: _tokenKey);
+
+  /// Exchanges the stored refresh token for a new access token and saves
+  /// it. Returns the new token, or `null` if refreshing failed (which
+  /// signs the user out).
+  ///
+  /// Demo only: it issues a fake token. In a real app, POST the refresh
+  /// token to your `/auth/refresh` endpoint using a separate `Dio`
+  /// instance without the auth interceptors, then store the new tokens.
+  Future<String?> refreshToken() async {
+    try {
+      final refresh = await _storage.read(key: _refreshKey);
+      if (refresh == null) return null;
+      final token = 'demo-token-${DateTime.now().millisecondsSinceEpoch}';
+      await _storage.write(key: _tokenKey, value: token);
+      return token;
+    } catch (error) {
+      AppLogger.error('Token refresh failed', error: error);
       return null;
     }
   }
@@ -52,6 +76,7 @@ class AuthService {
 
     try {
       await _storage.write(key: _tokenKey, value: 'demo-token');
+      await _storage.write(key: _refreshKey, value: 'demo-refresh-token');
       await _storage.write(
         key: _userKey,
         value: jsonEncode({
@@ -69,6 +94,7 @@ class AuthService {
   Future<Result<void>> logout() async {
     try {
       await _storage.delete(key: _tokenKey);
+      await _storage.delete(key: _refreshKey);
       await _storage.delete(key: _userKey);
       return const Result.success(null);
     } catch (error) {
@@ -120,6 +146,7 @@ class AuthService {
     // then clear local data as below.
     try {
       await _storage.delete(key: _tokenKey);
+      await _storage.delete(key: _refreshKey);
       await _storage.delete(key: _userKey);
       return const Result.success(null);
     } catch (error) {
