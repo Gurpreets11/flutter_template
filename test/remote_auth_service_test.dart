@@ -123,7 +123,8 @@ void main() {
         password: 'password1',
       );
 
-      expect(result.when(onSuccess: (_) => true, onFailure: (_) => false), isTrue);
+      expect(
+          result.when(onSuccess: (_) => true, onFailure: (_) => false), isTrue);
       expect(server.lastRequest.path, ApiConstants.registerPath);
       expect(server.lastRequest.data, {
         'name': 'Jane',
@@ -199,7 +200,8 @@ void main() {
 
       final result = await service.logout();
 
-      expect(result.when(onSuccess: (_) => true, onFailure: (_) => false), isTrue);
+      expect(
+          result.when(onSuccess: (_) => true, onFailure: (_) => false), isTrue);
       expect(await tokens.readAccessToken(), isNull);
     });
   });

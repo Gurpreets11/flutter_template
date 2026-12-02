@@ -6,7 +6,6 @@ import 'package:flutter_template/features/auth/models/user_model.dart';
 import 'package:flutter_template/features/auth/providers/auth_controller.dart';
 import 'package:flutter_template/features/auth/providers/auth_provider.dart';
 import 'package:flutter_template/features/auth/providers/auth_state.dart';
-import 'package:flutter_template/features/auth/services/auth_service.dart';
 
 class _FakeStorage implements SecureStorageService {
   final Map<String, String> values = {};
@@ -26,7 +25,7 @@ class _FakeStorage implements SecureStorageService {
   Future<void> deleteAll() async => values.clear();
 }
 
-class _FakeAuthService extends DemoAuthService  {
+class _FakeAuthService extends DemoAuthService {
   _FakeAuthService() : super(storage: _FakeStorage());
 
   UserModel? sessionUser;

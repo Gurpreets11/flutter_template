@@ -43,7 +43,8 @@ void main() {
     expect(await tokens.readRefreshToken(), 'refresh-2');
   });
 
-  test('returns null without calling the server when no refresh token', () async {
+  test('returns null without calling the server when no refresh token',
+      () async {
     await tokens.saveTokens(accessToken: 'old');
     final server = FakeServer((_) => FakeServer.json(200));
 

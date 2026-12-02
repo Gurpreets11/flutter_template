@@ -45,7 +45,8 @@ class TokenStore {
     } else {
       await _storage.write(key: _refreshKey, value: refresh);
     }
-    await _storage.write(key: _userKey, value: jsonEncode(session.user.toJson()));
+    await _storage.write(
+        key: _userKey, value: jsonEncode(session.user.toJson()));
   }
 
   /// Stores a refreshed access token. The existing refresh token is kept
