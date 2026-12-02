@@ -1,23 +1,32 @@
-/// Networking constants — base URL, timeouts, and endpoint paths.
+/// Network settings and endpoint paths. The base URL is not here: it
+/// comes from the build environment (`AppEnv.apiBaseUrl`, set per flavor
+/// in `env/*.json`).
 ///
-/// These are placeholders until real API integration happens (a
-/// planned next step after this settings work). Nothing in this app
-/// wires these into `ApiClient` yet — `AuthRepositoryImpl` is still
-/// the demo/mock implementation described in the README.
+/// The paths below follow `docs/API_CONTRACT.md`; change them to match
+/// your backend.
 abstract final class ApiConstants {
-  /// The backend's base URL. Replace per environment (dev/staging/
-  /// prod) once real API integration begins — likely via Flutter
-  /// flavors rather than a single hardcoded constant.
-  static const baseUrl = 'https://api.example.com';
-
-  /// Default connect timeout for `Dio`'s `BaseOptions`.
+  /// How long to wait while opening a connection.
   static const connectTimeout = Duration(seconds: 15);
 
-  /// Default receive timeout for `Dio`'s `BaseOptions`.
+  /// How long to wait for a response.
   static const receiveTimeout = Duration(seconds: 15);
 
-  // Endpoint paths — placeholders, update to match the real API.
   static const loginPath = '/auth/login';
+  static const registerPath = '/auth/register';
+  static const refreshPath = '/auth/refresh';
   static const logoutPath = '/auth/logout';
+  static const forgotPasswordPath = '/auth/forgot-password';
   static const changePasswordPath = '/auth/change-password';
+  static const deleteAccountPath = '/auth/account';
+
+  /// Requests to these paths never trigger a token refresh on `401`
+  /// (a failed login must not be "refreshed", and a refresh must not
+  /// refresh itself).
+  static const noRefreshPaths = [
+    loginPath,
+    registerPath,
+    refreshPath,
+    logoutPath,
+    forgotPasswordPath,
+  ];
 }

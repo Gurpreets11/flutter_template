@@ -1,4 +1,5 @@
 import 'package:core_package/core_package.dart';
+import 'package:flutter_template/features/auth/services/demo_auth_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_template/features/auth/models/user_model.dart';
 import 'package:flutter_template/features/auth/services/auth_service.dart';
@@ -27,7 +28,7 @@ void main() {
 
   setUp(() {
     storage = _FakeSecureStorageService();
-    service = AuthService(storage: storage);
+    service = DemoAuthService(storage: storage);
   });
 
   group('AuthService', () {

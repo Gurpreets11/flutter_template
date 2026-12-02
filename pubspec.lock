@@ -109,11 +109,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "v0.9.2"
-      resolved-ref: "3b3cc87053dfb5b3a57e8f87b079668968948ee8"
+      ref: "v0.10.0"
+      resolved-ref: "22a0535393118a7b22b9e02ad3974fa44353934f"
       url: "https://github.com/Gurpreets11/core_package.git"
     source: git
-    version: "0.9.2"
+    version: "0.10.0"
   crypto:
     dependency: transitive
     description:

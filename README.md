@@ -1,117 +1,101 @@
 # Flutter Template
 
-A reusable Flutter starter application using a **simple Feature-First architecture**. It includes starter authentication, splash, home, profile, settings, theme preferences, and navigation, integrated with [`core_package`](https://github.com/Gurpreets11/core_package).
+A ready-to-use Flutter starter: splash, onboarding, sign-in, sign-up, password reset, home, profile and settings,
+built on [`core_package`](https://github.com/Gurpreets11/core_package) (theming, networking, validators, shared
+widgets). Click **Use this template** on GitHub, rename it, and start on your own features instead of the plumbing.
 
-## Technology stack
+## What you get
 
-- Flutter / Dart
-- Riverpod for state management and dependency providers
-- GoRouter for navigation and authentication redirects
-- `core_package` for shared infrastructure, secure storage, networking utilities, common widgets, validators, theme contracts, and app services
+- **Design:** pastel indigo/mint theme with gradients and subtle animation, light and dark mode, adjustable font size.
+- **Auth:** sign-in, sign-up, forgot and change password, delete account, saved session, automatic token refresh,
+  and a "session expired" notice. Works offline-first against a built-in demo, or against your REST API
+  (see [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md)).
+- **Navigation:** `go_router` with a tab shell (Home, Profile, Settings), a floating bottom bar, Android back handling
+  (back goes to Home, press twice on Home to exit) and a styled 404 page.
+- **Settings:** theme, font size, language (English and Spanish), notifications toggle, contact, privacy and terms
+  links, rate the app, delete account, log out.
+- **Resilience:** one offline banner for the whole app, `ensureOnline` checks before network actions, global error
+  handling with a crash-reporter hook.
+- **Localization:** every screen and form error is translated; add a language by dropping in an `.arb` file.
+- **Environments:** dev, staging and prod configs via `--dart-define-from-file`.
+- **Extras:** analytics wrapper (screen views and auth events), rate-the-app prompt, app icon and native splash setup.
+- **Quality:** unit and widget tests, a CI workflow (format, analyze, test, debug APK) and a rename script.
 
-## Architecture
+## Quick start
 
-```text
-lib/
-├── main.dart
-├── app/
-│   ├── app.dart
-│   ├── app_providers.dart
-│   ├── router.dart
-│   ├── biometric_lock_gate.dart
-│   └── update_required_gate.dart
-├── core/
-│   └── constants/
-├── features/
-│   ├── auth/
-│   │   ├── models/
-│   │   ├── services/
-│   │   ├── providers/
-│   │   ├── screens/
-│   │   └── widgets/
-│   ├── home/
-│   │   └── screens/
-│   ├── profile/
-│   │   └── screens/
-│   └── settings/
-│       ├── services/
-│       ├── providers/
-│       └── screens/
-├── shared/
-│   └── app_shell.dart
-└── theme/
-    └── app_theme.dart
+```bash
+# 1. Create your repo from this template on GitHub, clone it, then:
+dart run tool/rename_project.dart --name my_app --id com.acme.myapp --label "My App"
+
+# 2. Install and generate
+flutter clean && flutter pub get
+flutter gen-l10n
+
+# 3. Run against the demo backend
+flutter run --dart-define-from-file=env/dev.json
 ```
+Sign in with any email and a password of at least 8 characters (letters and numbers) while `USE_MOCK_AUTH` is `true`.
+Follow [`docs/NEW_PROJECT_CHECKLIST.md`](docs/NEW_PROJECT_CHECKLIST.md) for everything else (branding, icon, splash,
+backend, store setup).
 
-### Folder responsibilities
+## Running it
 
-| Folder | Responsibility |
+| Task | Command |
 |---|---|
-| `app/` | App bootstrap, app-wide providers, routing, lifecycle gates |
-| `core/` | App-wide constants and infrastructure that is not specific to one feature |
-| `features/<name>/models/` | Data models owned by a feature |
-| `features/<name>/services/` | Feature operations and data access |
-| `features/<name>/providers/` | Riverpod state and dependency providers |
-| `features/<name>/screens/` | Route-level UI screens |
-| `features/<name>/widgets/` | Widgets used only by that feature |
-| `shared/` | Reusable UI shared by multiple features |
-| `theme/` | App theme configuration |
+| Run (dev, demo auth) | `flutter run --dart-define-from-file=env/dev.json` |
+| Run against staging | `flutter run --dart-define-from-file=env/staging.json` |
+| Release build | `flutter build apk --dart-define-from-file=env/prod.json` |
+| Tests | `flutter test` |
+| Format / analyze | `dart format lib test` / `flutter analyze` |
+| Regenerate translations | `flutter gen-l10n` |
+| App icon / native splash | `dart run flutter_launcher_icons` / `dart run flutter_native_splash:create` |
 
-### Typical feature flow
+## Project structure
 
-```text
-Screen → Riverpod Provider/Controller → Feature Service → core_package / API / Storage
+```
+lib/
+  main.dart                 entry point (calls bootstrap)
+  app/                      app widget, router, providers, startup gates, bootstrap
+  core/
+    config/app_env.dart     flavor, API URL and flags from --dart-define
+    constants/              app constants, API paths
+    network/                Dio setup, token refresh, connectivity, ensureOnline
+    analytics/  rating/  utils/
+  features/
+    auth/                   models, services (demo + REST), providers, screens
+    onboarding/  home/  profile/  settings/
+  shared/                   app shell (tabs), not-found screen, shared widgets
+  theme/                    app_palette.dart (colors) and app_theme.dart
+  l10n/                     app_en.arb, app_es.arb (+ generated code)
+env/                        dev / staging / prod configuration
+test/                       unit and widget tests, helpers and fakes
+tool/rename_project.dart    renames the package, app id and display name
+docs/                       checklist and API contract
 ```
 
-Keep the structure lightweight. Add a repository, use case, or additional abstraction only when a feature's complexity or testing needs justify it. Avoid putting feature-specific behavior in `core/`.
+## How it fits together
 
-## Included features
+- **State:** Riverpod. `authProvider` holds the session state and every screen reacts to it.
+- **Routing:** `app/router.dart`. The rules for who may see which screen live in `resolveRedirect()`, a pure function
+  covered by `test/router_redirect_test.dart`.
+- **Backend:** screens never call HTTP directly. They use `authProvider`, which uses an `AuthService`:
+  `DemoAuthService` (no server) or `RemoteAuthService` (your API), chosen by `USE_MOCK_AUTH`.
+  Build your own features the same way: a repository over `apiClientProvider`.
+- **Errors:** repositories return `Result<T>` with a `Failure` instead of throwing; the server's own message is shown.
+- **Design:** change colors in `lib/theme/app_palette.dart`; nothing else hardcodes a color.
 
-- **Authentication:** demo login, logout, change password, and persisted demo session.
-- **Splash and routing:** GoRouter redirects based on authentication state.
-- **Home and profile:** starter screens to replace with application-specific content.
-- **Settings:** theme mode, font scale, notification preference, support/about information, and logout.
-- **App shell:** common navigation shell for authenticated screens.
-- **App gates:** optional biometric lock, idle timeout, connectivity banner, and force-update gate, controlled by feature flags where configured.
-- **Theme:** central theme configuration in `lib/theme/app_theme.dart`.
+## Make it yours
 
-## Important demo limitations
+1. Brand it: `app_palette.dart`, `app_constants.dart` (name, support email, privacy and terms URLs).
+2. Point it at your API: set `API_BASE_URL` and `USE_MOCK_AUTH` in `env/*.json`, adjust `api_constants.dart` if your
+   paths differ.
+3. Add a feature folder under `lib/features/`, a route in `router.dart`, and strings in the `.arb` files.
+4. Plug in real crash reporting (`bootstrap.dart`) and analytics (`analytics_service.dart`).
 
-- `AuthService` is a demo implementation. It accepts any email string with a password of at least eight characters and stores a demo token. It does not authenticate against a backend.
-- Change-password currently validates the new password length and returns demo success; it does not call a server.
-- The update-check service is a demo implementation and reports the app as up to date.
-- Notification settings store the user's preference; they do not register push notifications with FCM or another provider.
+## Good to know
 
-Replace these demo services with real backend/provider integrations before production release.
-
-## Getting started
-
-1. Use this repository as a GitHub template or clone it.
-2. Change the package `name` in `pubspec.yaml` and update package imports if you rename it.
-3. Update Android application ID, iOS bundle identifier, and display name for your app.
-4. Keep `core_package` pinned to a tagged release rather than an unpinned branch.
-5. Customize `lib/theme/app_theme.dart` and `lib/core/constants/`.
-6. Add new application modules under `lib/features/<feature_name>/`.
-
-Run the app:
-
-```bash
-flutter pub get
-flutter run
-```
-
-## Testing and quality checks
-
-Run:
-
-```bash
-dart format lib test
-flutter analyze
-flutter test
-```
-
-Authentication tests cover controller state transitions and the demo service's session persistence/validation using an in-memory fake secure-storage implementation. Tests do not require a real secure-storage platform channel.
-
-## Versioning
-
-This architecture migration is released as **v2.0.0**. Keep the package version and Git tag aligned when creating the release.
+- **Demo parts:** the demo auth service, the update-check service and the home placeholder tiles are examples to
+  replace.
+- **core_package:** pinned by tag in `pubspec.yaml`. Update the `ref:` to move to a newer version.
+- **Tests:** every new route or auth rule should get a test; `test/helpers/` has the fakes (in-memory storage, fake
+  connectivity, scripted `FakeServer`) that keep tests off the network and platform plugins.

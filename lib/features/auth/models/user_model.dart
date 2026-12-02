@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-/// The authenticated user, used by the authentication feature. Deliberately minimal — real apps built from this template
-/// will extend this with whatever fields their backend actually
-/// returns (organization, role, avatar, etc.).
+/// The signed-in user. Deliberately minimal - the fields every app
+/// shows (identity, name, email). Extend it with role, avatar URL, etc.
+/// as your backend provides them.
 @immutable
 class UserModel {
   /// Creates a [UserModel].
@@ -12,14 +12,27 @@ class UserModel {
     required this.email,
   });
 
-  /// The user's unique identifier.
+  /// Parses the `user` object returned by the backend (see
+  /// `docs/API_CONTRACT.md`). Accepts a numeric `id`.
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      id: '${json['id']}',
+      name: (json['name'] as String?) ?? '',
+      email: json['email'] as String,
+    );
+  }
+
+  /// Stable unique identifier.
   final String id;
 
-  /// The user's display name.
+  /// Display name.
   final String name;
 
-  /// The user's email address.
+  /// Email address.
   final String email;
+
+  /// JSON form used for the locally cached copy.
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'email': email};
 
   @override
   bool operator ==(Object other) =>

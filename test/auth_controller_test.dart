@@ -1,6 +1,6 @@
 import 'package:flutter_template/features/auth/providers/auth_controller.dart';
 import 'package:flutter_template/features/auth/providers/auth_state.dart';
-import 'package:flutter_template/features/auth/services/auth_service.dart';
+import 'package:flutter_template/features/auth/services/demo_auth_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/fakes.dart';
@@ -8,7 +8,7 @@ import 'helpers/fakes.dart';
 void main() {
   late InMemorySecureStorage storage;
   late RecordingAnalytics analytics;
-  late AuthService service;
+  late DemoAuthService service;
   late AuthController controller;
 
   AuthController newController() =>
@@ -21,7 +21,7 @@ void main() {
   setUp(() async {
     storage = InMemorySecureStorage();
     analytics = RecordingAnalytics();
-    service = AuthService(storage: storage);
+    service = DemoAuthService(storage: storage);
     controller = newController();
     await pumpEventQueue();
   });
